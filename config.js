@@ -2,7 +2,7 @@
 // アプリ本体は posture-check と同じ。この設定だけを差し替えて公開する（../publish-yusan.sh）。
 // 【】の部分を実際の情報に差し替えてください。
 
-const LINE = "https://line.me/R/ti/p/@【ゆーさんのLINE ID】";
+const LINE = "https://line.me/R/ti/p/@242dicvp"; // 美痩せトレーナー ゆーさん
 
 export const CONFIG = {
   // 名前（最初の画面の下・結果の案内・保存画像に表示）
