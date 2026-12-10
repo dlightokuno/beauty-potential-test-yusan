@@ -1,6 +1,6 @@
-import { CONFIG } from "./config.js?v=2";
+import { CONFIG } from "./config.js?v=4";
 import { classify, typeFigure } from "./types.js";
-import { buildCard, toBlob } from "./save.js";
+import { buildCard, toBlob } from "./save.js?v=4";
 import { pickTips, SHORT_NAME } from "./tips.js";
 import { startPhraseBreaks } from "./phrase.js";
 import { analyzeFront, analyzeSide, analyzeBack, checkFront, checkSide, checkBack, scoreAll, pickSide } from "./posture.js";
@@ -18,6 +18,23 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const state = { age: null, gender: null, height: null, front: null, side: null, back: null };
 
 // ---------- 設定の反映 ----------
+// テストの名前と最初の説明文（設定にあれば差し替える。なければ index.html のまま）
+const APP_NAME = CONFIG.appName || "ビューティポテンシャルテスト";
+const WORDMARK = CONFIG.wordmark || "Beauty Potential Test";
+const WORDS = {
+  potentialTitle: "ビューティポテンシャル",
+  tipsTitle: "もっと綺麗になる3つのコツ",
+  tipsKeepTitle: "この美しさをキープする3つのコツ",
+  keepWord: "美しさ",
+  ...CONFIG.words,
+};
+$("#potential .sec-title").textContent = WORDS.potentialTitle;
+document.title = APP_NAME;
+if (CONFIG.appTitleHtml) $(".intro-title").innerHTML = CONFIG.appTitleHtml;
+if (CONFIG.wordmark) $(".wordmark").textContent = CONFIG.wordmark;
+if (CONFIG.introLead) $(".intro-lead").innerHTML = CONFIG.introLead;
+if (CONFIG.description) $('meta[name="description"]').content = CONFIG.description;
+$("#cardImg").alt = `${APP_NAME}の結果`;
 $$("[data-gym]").forEach((el) => (el.textContent = CONFIG.gymName));
 $("#bookingBtn").href = CONFIG.bookingUrl;
 $("#bookingBtn").textContent = CONFIG.bookingLabel;
@@ -723,7 +740,7 @@ function renderPotential(r) {
   $("#potGoal").innerHTML = `${p.goal}<small>歳</small>`;
   $("#potLead").innerHTML = p.gain > 0
     ? `姿勢を整えると、姿勢年齢は <b>${p.goal}歳</b> まで若返る見込みです。あなたの伸びしろは <b>${p.gain}歳ぶん</b>。`
-    : `いまの姿勢は、すでに理想に近い状態です。この美しさを<b>キープ</b>していきましょう。`;
+    : `いまの姿勢は、すでに理想に近い状態です。この${WORDS.keepWord}を<b>キープ</b>していきましょう。`;
   box.classList.remove("is-on");
   requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("is-on")));
 }
@@ -776,7 +793,7 @@ function renderPalette(items) {
 function renderTips(items) {
   const t = pickTips(items);
   state.tips = t;
-  $("#tipsTitle").textContent = t.keep ? "この美しさをキープする3つのコツ" : "もっと綺麗になる3つのコツ";
+  $("#tipsTitle").textContent = t.keep ? WORDS.tipsKeepTitle : WORDS.tipsTitle;
   $("#tipsLead").textContent = t.keep
     ? "大きな崩れはありませんでした。年齢とともに崩れやすい場所を、いまのうちから整えておきましょう。タップすると、やり方を写真で見られます。"
     : "伸びしろの大きい順に並べました。どれも1日数分、おうちでできます。タップすると、やり方を写真で見られます。";
@@ -832,7 +849,7 @@ tipDialog.addEventListener("cancel", (e) => { e.preventDefault(); closeTip(); })
 tipDialog.addEventListener("close", () => document.body.classList.remove("dlg-open"));
 
 function verdict(diff) {
-  if (diff <= 0) return "年齢よりも若々しい、整った立ち姿です。崩れやすいのはここから。いまの美しさを保つ体の使い方を覚えておくと安心です。";
+  if (diff <= 0) return `年齢よりも若々しい、整った立ち姿です。崩れやすいのはここから。いまの${WORDS.keepWord}を保つ体の使い方を覚えておくと安心です。`;
   if (diff <= 5) return "崩れが少しずつ出始めています。癖が固まる前のいまが、いちばん整えやすいタイミングです。";
   if (diff <= 10) return "立ち姿が実年齢より上に見られやすい状態です。裏を返せば、そのぶん伸びしろが大きいということ。";
   return "体が「楽な崩れ方」を覚えてしまっている状態です。そのぶん、整えたときの変化がいちばん大きく出るタイプです。";
@@ -864,6 +881,9 @@ async function openSave() {
     const previews = Object.fromEntries(["front", "side", "back"].map((k) => [k, $(`.capture[data-kind=${k}] .preview canvas`)]));
     const card = await buildCard({
       gymName: CONFIG.gymName,
+      appName: APP_NAME,
+      wordmark: WORDMARK,
+      words: WORDS,
       age: state.age,
       postureAge: state.result.postureAge,
       type: state.type,
@@ -874,7 +894,7 @@ async function openSave() {
     });
     const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
     const blobs = [
-      [await toBlob(card), `ビューティポテンシャルテスト_${stamp}.jpg`, "#cardImg"],
+      [await toBlob(card), `${APP_NAME.replace(/[、？?！!／/\s]/g, "")}_${stamp}.jpg`, "#cardImg"],
       [await toBlob(state.front.canvas), `姿勢_正面_${stamp}.jpg`, "#rawFront"],
       [await toBlob(state.side.canvas), `姿勢_横_${stamp}.jpg`, "#rawSide"],
       [await toBlob(state.back.canvas), `姿勢_後ろ_${stamp}.jpg`, "#rawBack"],
@@ -905,7 +925,7 @@ function closeSave() {
 
 $("#shareBtn").addEventListener("click", async () => {
   try {
-    await navigator.share({ files: saveFiles, title: "ビューティポテンシャルテストの結果" });
+    await navigator.share({ files: saveFiles, title: `${APP_NAME}の結果` });
   } catch (err) {
     if (err?.name !== "AbortError") console.error(err);
   }
