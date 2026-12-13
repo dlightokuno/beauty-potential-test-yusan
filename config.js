@@ -2,23 +2,25 @@
 // アプリ本体は posture-check と同じ。この設定だけを差し替えて公開する（../publish-yusan.sh）。
 // 【】の部分を実際の情報に差し替えてください。
 
-// 美痩せトレーナー ゆーさんのLINE。開くと「相談」が入力済みになり、送ると自動返信で30分オンライン相談（TimeRex・Google Meet）の予約ページが届く
-const LINE = "https://line.me/R/oaMessage/@242dicvp/?%E7%9B%B8%E8%AB%87";
+// 30分の無料オンライン相談（TimeRex・Google Meet）の予約ページ
+const BOOKING = "https://timerex.net/s/dlight.okuno_d295/a9dba27f";
+// 美痩せトレーナー ゆーさんのLINE（トーク画面に戻る）
+const LINE = "https://line.me/R/ti/p/@242dicvp";
 
 export const CONFIG = {
   // 名前（最初の画面の下・結果の案内・保存画像に表示）
   gymName: "教えて、ゆーさん",
 
-  // 結果画面のいちばん下のボタン：LINEで相談
-  bookingUrl: LINE,
-  bookingLabel: "LINEで相談する",
+  // 結果画面のいちばん下のボタン：無料相談の予約ページへ
+  bookingUrl: BOOKING,
+  bookingLabel: "無料相談を予約する",
 
-  // ボタンと同じLINEなので、「LINEに戻る」は出さない
+  // その下の小さいリンク「LINEに戻る」
   lineUrl: LINE,
 
   // 結果画面の案内の見出しと文章
   ctaTitle: "ひとりで迷ったら、相談してください",
-  ctaLead: "写真でわかるのは「どこがずれているか」まで。なぜずれたのか、どう整えればいいのかは人によってちがいます。下のボタンからLINEで「相談」と送ると、30分のオンライン相談（カウンセリング＋ご案内）の予約ページが届きます。",
+  ctaLead: "写真でわかるのは「どこがずれているか」まで。なぜずれたのか、どう整えればいいのかは人によってちがいます。下のボタンから、30分の無料オンライン相談（カウンセリング＋ご案内）を予約できます。",
 
   // 「結果を画像で保存」の下の説明
   saveNote: "写真3枚と結果を1枚の画像にまとめて、スマホに保存できます。LINEで送っていただくと、より詳しくお話しできます。",
