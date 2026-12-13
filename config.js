@@ -4,8 +4,9 @@
 
 // 30分の無料オンライン相談（TimeRex・Google Meet）の予約ページ
 const BOOKING = "https://timerex.net/s/dlight.okuno_d295/a9dba27f";
-// 美痩せトレーナー ゆーさんのLINE（トーク画面に戻る）
-const LINE = "https://line.me/R/ti/p/@242dicvp";
+// 美痩せトレーナー ゆーさんのLINE（トーク画面に戻り、入力欄に「テストが終わりました」を入れる）
+// この文が届くと、LINE側の自動返信で「結果はいかがでしたか？＋予約リンク」を返す
+const LINE = "https://line.me/R/oaMessage/@242dicvp/?%E3%83%86%E3%82%B9%E3%83%88%E3%81%8C%E7%B5%82%E3%82%8F%E3%82%8A%E3%81%BE%E3%81%97%E3%81%9F";
 
 export const CONFIG = {
   // 名前（最初の画面の下・結果の案内・保存画像に表示）
