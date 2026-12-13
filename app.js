@@ -1,4 +1,4 @@
-import { CONFIG } from "./config.js?v=5";
+import { CONFIG } from "./config.js?v=6";
 import { classify, typeFigure } from "./types.js";
 import { buildCard, toBlob } from "./save.js?v=4";
 import { pickTips, SHORT_NAME } from "./tips.js";
