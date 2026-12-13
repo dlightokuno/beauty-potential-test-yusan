@@ -1,4 +1,4 @@
-import { CONFIG } from "./config.js?v=4";
+import { CONFIG } from "./config.js?v=5";
 import { classify, typeFigure } from "./types.js";
 import { buildCard, toBlob } from "./save.js?v=4";
 import { pickTips, SHORT_NAME } from "./tips.js";
@@ -40,8 +40,14 @@ $("#bookingBtn").href = CONFIG.bookingUrl;
 $("#bookingBtn").textContent = CONFIG.bookingLabel;
 $("#lineBtn").href = CONFIG.lineUrl;
 $("#lineBtn").hidden = CONFIG.lineUrl === CONFIG.bookingUrl;
-$(".cta-title").textContent = CONFIG.ctaTitle;
-$(".cta-lead").textContent = CONFIG.ctaLead.replaceAll("{name}", CONFIG.gymName);
+// 案内の見出しと文章。…Html があれば改行入りで使う。ctaStrong で色を強くして目立たせる
+if (CONFIG.ctaTitleHtml) $(".cta-title").innerHTML = CONFIG.ctaTitleHtml;
+else $(".cta-title").textContent = CONFIG.ctaTitle;
+if (CONFIG.ctaLeadHtml) $(".cta-lead").innerHTML = CONFIG.ctaLeadHtml;
+else $(".cta-lead").textContent = CONFIG.ctaLead.replaceAll("{name}", CONFIG.gymName);
+$(".cta-badge").hidden = !CONFIG.ctaBadge;
+if (CONFIG.ctaBadge) $(".cta-badge").textContent = CONFIG.ctaBadge;
+$(".cta").classList.toggle("is-strong", !!CONFIG.ctaStrong);
 $(".save-note").textContent = CONFIG.saveNote;
 
 // ---------- 画面遷移 ----------

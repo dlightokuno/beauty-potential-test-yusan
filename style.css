@@ -484,6 +484,19 @@ body.dlg-open { overflow: hidden; }
 .cta-title { font-size: 22px; margin-bottom: 12px; letter-spacing: .08em; }
 .cta-lead { font-size: 14px; line-height: 2; margin-bottom: 24px; text-wrap: pretty; }
 .cta .link { text-decoration-color: var(--rose); }
+.cta-badge { margin-bottom: 10px; font-size: 13px; letter-spacing: .12em; text-align: center; }
+/* 目立たせる案内（ctaStrong）。ローズの面に白いボタン */
+.cta.is-strong { background: var(--rose); color: var(--white); padding: 40px 22px 30px; }
+.cta.is-strong .cta-title { font-size: 21px; line-height: 1.7; margin-bottom: 18px; }
+.cta.is-strong .cta-lead { font-size: 15px; margin-bottom: 26px; }
+.cta.is-strong .cta-lead b { font-weight: 700; box-shadow: inset 0 -.45em 0 rgba(255,255,255,.22); }
+.cta.is-strong .btn {
+  min-height: 66px; background: var(--white); color: var(--rose);
+  font-size: 17px; font-weight: 700; letter-spacing: .1em;
+  box-shadow: 0 6px 18px rgba(43,37,38,.25);
+}
+.cta.is-strong .btn:hover { background: var(--ground); }
+.cta.is-strong .link { display: block; margin-top: 16px; text-align: center; color: var(--white); text-decoration-color: rgba(255,255,255,.6); }
 .note { margin-top: 34px; font-size: 11.5px; line-height: 1.95; color: var(--sub); }
 .retry { margin-top: 14px; font-size: 12.5px; color: var(--sub); }
 
